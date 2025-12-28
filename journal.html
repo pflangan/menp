@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menopause Journal & Tracker - Menopause Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="page-styles.css">
+    <link rel="stylesheet" href="journal-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html"><h1>🌸 Menopause Journey</h1></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="medical.html">Medical Info</a></li>
+                <li><a href="symptoms.html">Symptoms</a></li>
+                <li><a href="coping.html">Coping Strategies</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="journal.html" class="active">Journal</a></li>
+                <li><a href="index.html#newsletter" class="cta-button">Join Us</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> > <span>Journal & Tracker</span>
+            </div>
+            <h1>Menopause Journal & Symptom Tracker</h1>
+            <p class="page-subtitle">Track your symptoms, moods, and patterns. A comprehensive tool to understand your menopause journey and share insights with your healthcare provider.</p>
+            <div class="value-banner">
+                <strong>🎯 Why Track?</strong> Tracking helps identify patterns, triggers, and improvements. Your journal can be invaluable for discussions with your doctor.
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+        <div class="container">
+            <!-- Journal Tabs -->
+            <div class="journal-tabs">
+                <button class="tab-button active" data-tab="daily">Daily Log</button>
+                <button class="tab-button" data-tab="calendar">Calendar View</button>
+                <button class="tab-button" data-tab="analytics">Analytics & Patterns</button>
+                <button class="tab-button" data-tab="export">Export & Share</button>
+            </div>
+
+            <!-- Daily Log Tab -->
+            <div id="daily-tab" class="tab-content active">
+                <div class="journal-container">
+                    <div class="journal-header">
+                        <h2>Today's Entry</h2>
+                        <p id="current-date"></p>
+                    </div>
+
+                    <form id="dailyJournalForm" class="journal-form">
+                        <!-- Symptom Section -->
+                        <div class="form-section">
+                            <h3>🔥 Physical Symptoms</h3>
+                            <p>Rate each symptom on a scale of 0-10 (0 = none, 10 = severe)</p>
+                            
+                            <div class="symptom-rating-grid">
+                                <div class="rating-item">
+                                    <label>Hot Flashes</label>
+                                    <input type="range" min="0" max="10" value="0" class="symptom-slider" data-symptom="hotFlashes">
+                                    <span class="rating-value">0</span>
+                                </div>
+                                
+                                <div class="rating-item">
+                                    <label>Night Sweats</label>
+                                    <input type="range" min="0" max="10" value="0" class="symptom-slider" data-symptom="nightSweats">
+                                    <span class="rating-value">0</span>
+                                </div>
+                                
+                                <div class="rating-item">
+                                    <label>Vaginal Dryness</label>
+                                    <input type="range" min="0" max="10" value="0" class="symptom-slider" data-symptom="vaginalDryness">
+                                    <span class="rating-value">0</span>
+                                </div>
+                                
+                                <div class="rating-item">
+                                    <label>Joint Pain</label>
+                                    <input type="range" min="0" max="10" value="0" class="symptom-slider" data-symptom="jointPain">
+                                    <span class="rating-value">0</span>
+                                </div>
+                                
+                                <div class="rating-item">
+                                    <label>Headaches</label>
+                                    <input type="range" min="0" max="10" value="0" class="symptom-slider" data-symptom="headaches">
+                                    <span class="rating-value">0</span>
+                                </div>
+                                
+                                <div class="rating-item">
+                                    <label>Fatigue</label>
+                                    <input type="range" min="0" max="10" value="0" class="symptom-slider" data-symptom="fatigue">
+                                    <span class="rating-value">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sleep Section -->
+                        <div class="form-section">
+                            <h3>😴 Sleep Quality</h3>
+                            
+                            <div class="sleep-grid">
+                                <div class="sleep-item">
+                                    <label>Hours Slept</label>
+                                    <input type="number" id="hoursSlept" min="0" max="24" step="0.5" value="7">
+                                </div>
+                                
+                                <div class="sleep-item">
+                                    <label>Sleep Quality</label>
+                                    <select id="sleepQuality">
+                                        <option value="5">Excellent</option>
+                                        <option value="4">Good</option>
+                                        <option value="3" selected>Fair</option>
+                                        <option value="2">Poor</option>
+                                        <option value="1">Very Poor</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="sleep-item">
+                                    <label>Night Awakenings</label>
+                                    <input type="number" id="nightAwakenings" min="0" max="20" value="0">
+                                </div>
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="wokeFromHotFlash">
+                                    <span>Woke up from hot flashes</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Mood Section -->
+                        <div class="form-section">
+                            <h3>😊 Mood & Emotional Well-being</h3>
+                            
+                            <div class="mood-selector">
+                                <label>Overall Mood Today:</label>
+                                <div class="mood-emojis">
+                                    <button type="button" class="mood-btn" data-mood="1">😢</button>
+                                    <button type="button" class="mood-btn" data-mood="2">😔</button>
+                                    <button type="button" class="mood-btn" data-mood="3">😐</button>
+                                    <button type="button" class="mood-btn active" data-mood="4">🙂</button>
+                                    <button type="button" class="mood-btn" data-mood="5">😊</button>
+                                </div>
+                                <input type="hidden" id="moodRating" value="4">
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="feltAnxious">
+                                    <span>Felt anxious</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="feltIrritable">
+                                    <span>Felt irritable</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="feltSad">
+                                    <span>Felt sad or depressed</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="feltBrainFog">
+                                    <span>Experienced brain fog</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Lifestyle Section -->
+                        <div class="form-section">
+                            <h3>🏃 Lifestyle & Habits</h3>
+                            
+                            <div class="lifestyle-grid">
+                                <div class="lifestyle-item">
+                                    <label>Exercise Duration (minutes)</label>
+                                    <input type="number" id="exerciseMinutes" min="0" max="300" value="0">
+                                </div>
+                                
+                                <div class="lifestyle-item">
+                                    <label>Exercise Type</label>
+                                    <select id="exerciseType">
+                                        <option value="">None</option>
+                                        <option value="walking">Walking</option>
+                                        <option value="cardio">Cardio</option>
+                                        <option value="strength">Strength Training</option>
+                                        <option value="yoga">Yoga</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="lifestyle-item">
+                                    <label>Water Intake (glasses)</label>
+                                    <input type="number" id="waterIntake" min="0" max="20" value="0">
+                                </div>
+                                
+                                <div class="lifestyle-item">
+                                    <label>Caffeine Intake (cups)</label>
+                                    <input type="number" id="caffeineIntake" min="0" max="10" value="0">
+                                </div>
+                                
+                                <div class="lifestyle-item">
+                                    <label>Alcohol (drinks)</label>
+                                    <input type="number" id="alcoholIntake" min="0" max="10" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Triggers Section -->
+                        <div class="form-section">
+                            <h3>⚡ Potential Triggers</h3>
+                            <p>Check any triggers you experienced today</p>
+                            
+                            <div class="triggers-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="stressTrigger">
+                                    <span>High stress</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="spicyFoodTrigger">
+                                    <span>Spicy foods</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="hotWeatherTrigger">
+                                    <span>Hot weather</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="alcoholTrigger">
+                                    <span>Alcohol</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="caffeineTrigger">
+                                    <span>Caffeine</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="tightClothingTrigger">
+                                    <span>Tight clothing</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Medications Section -->
+                        <div class="form-section">
+                            <h3>💊 Medications & Supplements</h3>
+                            
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="tookHRT">
+                                    <span>Took HRT as prescribed</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="tookSupplements">
+                                    <span>Took supplements</span>
+                                </label>
+                            </div>
+                            
+                            <div class="textarea-group">
+                                <label for="medications">Other medications or notes:</label>
+                                <textarea id="medications" rows="2" placeholder="List any other medications or notes..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Journal Entry -->
+                        <div class="form-section">
+                            <h3>📝 Daily Journal Entry</h3>
+                            
+                            <div class="textarea-group">
+                                <label for="journalEntry">How are you feeling today? Any particular challenges or victories?</label>
+                                <textarea id="journalEntry" rows="5" placeholder="Write about your day, any symptoms, thoughts, or experiences..."></textarea>
+                            </div>
+                            
+                            <div class="textarea-group">
+                                <label for="gratitude">What are you grateful for today?</label>
+                                <textarea id="gratitude" rows="3" placeholder="Write something you're grateful for..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">💾 Save Today's Entry</button>
+                            <button type="button" class="btn btn-secondary" id="clearForm">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Calendar View Tab -->
+            <div id="calendar-tab" class="tab-content">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button id="prevMonth" class="calendar-nav"><</button>
+                        <h2 id="calendarMonth"></h2>
+                        <button id="nextMonth" class="calendar-nav">></button>
+                    </div>
+                    
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar days will be generated by JavaScript -->
+                    </div>
+                    
+                    <div class="calendar-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot no-entry"></span>
+                            <span>No entry</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot good-day"></span>
+                            <span>Good day</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot moderate-day"></span>
+                            <span>Moderate</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot difficult-day"></span>
+                            <span>Difficult</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics-tab" class="tab-content">
+                <div class="analytics-container">
+                    <h2>Your Menopause Patterns</h2>
+                    <p class="analytics-intro">Track your symptoms over time to identify patterns and share insights with your healthcare provider.</p>
+                    
+                    <div class="analytics-period-selector">
+                        <button class="period-btn active" data-period="7">Last 7 Days</button>
+                        <button class="period-btn" data-period="30">Last 30 Days</button>
+                        <button class="period-btn" data-period="90">Last 90 Days</button>
+                    </div>
+                    
+                    <div class="analytics-grid">
+                        <!-- Average Symptoms Chart -->
+                        <div class="analytics-card">
+                            <h3>📊 Average Symptom Severity</h3>
+                            <div id="symptomChart" class="chart-placeholder">
+                                <p>Chart will appear here with data</p>
+                                <div class="sample-chart">
+                                    <div class="bar-container">
+                                        <span>Hot Flashes</span>
+                                        <div class="bar" style="height: 40%;"></div>
+                                    </div>
+                                    <div class="bar-container">
+                                        <span>Night Sweats</span>
+                                        <div class="bar" style="height: 30%;"></div>
+                                    </div>
+                                    <div class="bar-container">
+                                        <span>Mood</span>
+                                        <div class="bar" style="height: 60%;"></div>
+                                    </div>
+                                    <div class="bar-container">
+                                        <span>Sleep</span>
+                                        <div class="bar" style="height: 45%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sleep Analysis -->
+                        <div class="analytics-card">
+                            <h3>😴 Sleep Analysis</h3>
+                            <div class="sleep-stats">
+                                <div class="stat-value">
+                                    <span class="value" id="avgSleep">6.5</span>
+                                    <span class="label">Avg Hours</span>
+                                </div>
+                                <div class="stat-value">
+                                    <span class="value" id="avgSleepQuality">3.5</span>
+                                    <span class="label">Avg Quality</span>
+                                </div>
+                                <div class="stat-value">
+                                    <span class="value" id="avgNightAwakenings">2</span>
+                                    <span class="label">Avg Awakenings</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mood Trends -->
+                        <div class="analytics-card">
+                            <h3>😊 Mood Trends</h3>
+                            <div class="mood-trend">
+                                <p>Based on your entries, your mood has been:</p>
+                                <div class="trend-indicator" id="moodTrend">
+                                    <span class="trend-arrow">→</span>
+                                    <span class="trend-text">Stable</span>
+                                </div>
+                                <p class="trend-detail">Most common mood: 🙂 Good</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Trigger Analysis -->
+                        <div class="analytics-card">
+                            <h3>⚡ Common Triggers</h3>
+                            <div class="triggers-list">
+                                <div class="trigger-stat">
+                                    <span class="trigger-name">Stress</span>
+                                    <div class="trigger-bar" style="width: 70%;"></div>
+                                    <span class="trigger-percent">70%</span>
+                                </div>
+                                <div class="trigger-stat">
+                                    <span class="trigger-name">Caffeine</span>
+                                    <div class="trigger-bar" style="width: 45%;"></div>
+                                    <span class="trigger-percent">45%</span>
+                                </div>
+                                <div class="trigger-stat">
+                                    <span class="trigger-name">Alcohol</span>
+                                    <div class="trigger-bar" style="width: 30%;"></div>
+                                    <span class="trigger-percent">30%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="insights-box">
+                        <h3>💡 Insights & Recommendations</h3>
+                        <div class="insight-item">
+                            <strong>Pattern Detected:</strong> Your hot flashes tend to be worse on days with high caffeine intake. Consider reducing caffeine after 2 PM.
+                        </div>
+                        <div class="insight-item">
+                            <strong>Sleep Pattern:</strong> You sleep better on days when you exercise. Aim for at least 30 minutes of activity on most days.
+                        </div>
+                        <div class="insight-item">
+                            <strong>Recommendation:</strong> Your mood improves when you track gratitude. Continue this daily practice!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Tab -->
+            <div id="export-tab" class="tab-content">
+                <div class="export-container">
+                    <h2>Export & Share Your Data</h2>
+                    <p>Export your journal data to share with healthcare providers or keep a personal backup.</p>
+                    
+                    <div class="export-options">
+                        <div class="export-option">
+                            <div class="export-icon">📊</div>
+                            <h3>Generate Summary Report</h3>
+                            <p>Create a comprehensive report with your most important data for doctor visits.</p>
+                            <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                        </div>
+                        
+                        <div class="export-option">
+                            <div class="export-icon">📄</div>
+                            <h3>Export as PDF</h3>
+                            <p>Download your entire journal as a PDF document.</p>
+                            <button class="btn btn-primary" onclick="exportPDF()">Download PDF</button>
+                        </div>
+                        
+                        <div class="export-option">
+                            <div class="export-icon">📋</div>
+                            <h3>Export as CSV</h3>
+                            <p>Export your data as a CSV file for spreadsheet analysis.</p>
+                            <button class="btn btn-primary" onclick="exportCSV()">Download CSV</button>
+                        </div>
+                        
+                        <div class="export-option">
+                            <div class="export-icon">🖨️</div>
+                            <h3>Print Doctor Summary</h3>
+                            <p>Print a formatted summary to take to your next appointment.</p>
+                            <button class="btn btn-primary" onclick="printDoctorSummary()">Print Summary</button>
+                        </div>
+                    </div>
+                    
+                    <div class="export-date-range">
+                        <h3>Select Date Range</h3>
+                        <div class="date-range-inputs">
+                            <div class="date-input-group">
+                                <label>From:</label>
+                                <input type="date" id="exportStartDate">
+                            </div>
+                            <div class="date-input-group">
+                                <label>To:</label>
+                                <input type="date" id="exportEndDate">
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="setDateRange('week')">Last Week</button>
+                        <button class="btn btn-secondary" onclick="setDateRange('month')">Last Month</button>
+                        <button class="btn btn-secondary" onclick="setDateRange('all')">All Time</button>
+                    </div>
+                    
+                    <div class="doctor-questions">
+                        <h3>📋 Questions for Your Doctor</h3>
+                        <p>Based on your tracking data, consider asking your doctor:</p>
+                        <ul>
+                            <li>"I've noticed my hot flashes are worse when I consume caffeine. Is there a connection?"</li>
+                            <li>"My sleep quality has declined over the past month. What can we do?"</li>
+                            <li>"Based on my symptom patterns, would hormone replacement therapy be appropriate for me?"</li>
+                            <li>"My mood fluctuates significantly. Are there treatment options I should consider?"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌸 Menopause Journey</h3>
+                    <p>Supporting women through every stage of menopause with expert information, community connection, and practical solutions.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools & Resources</h4>
+                    <ul>
+                        <li><a href="journal.html">Journal & Tracker</a></li>
+                        <li><a href="medical.html">Medical Information</a></li>
+                        <li><a href="symptoms.html">Symptoms Guide</a></li>
+                        <li><a href="coping.html">Coping Strategies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="community.html">Discussion Forums</a></li>
+                        <li><a href="community.html#stories">Member Stories</a></li>
+                        <li><a href="index.html#newsletter">Newsletter</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="index.html#newsletter">Join Newsletter</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Menopause Journey. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                <p class="medical-disclaimer">This journal is for personal tracking purposes and does not constitute medical advice. Always consult with a qualified healthcare provider.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="page-scripts.js"></script>
+    <script src="journal-script.js"></script>
+</body>
+</html>

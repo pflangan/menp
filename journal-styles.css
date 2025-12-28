@@ -1,0 +1,853 @@
+/* Journal & Tracker Specific Styles */
+
+/* Value Banner */
+.value-banner {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-left: 4px solid #2196F3;
+    padding: 1.5rem;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: 2rem auto;
+    text-align: center;
+}
+
+/* Journal Tabs */
+.journal-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.tab-button {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 25px 25px 0 0;
+    background: var(--bg-light);
+    color: var(--text-light);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid #ddd;
+    border-bottom: none;
+}
+
+.tab-button:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.tab-button.active {
+    background: var(--bg-white);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-bottom: 2px solid var(--bg-white);
+    position: relative;
+    z-index: 1;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Journal Container */
+.journal-container {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.journal-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #eee;
+}
+
+.journal-header h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.journal-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+/* Journal Form */
+.journal-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-section {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: var(--bg-light);
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+}
+
+.form-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.form-section p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+/* Symptom Rating Grid */
+.symptom-rating-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.rating-item {
+    text-align: center;
+}
+
+.rating-item label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.symptom-slider {
+    width: 100%;
+    height: 8px;
+    border-radius: 5px;
+    background: linear-gradient(to right, #4CAF50 0%, #FFEB3B 50%, #f44336 100%);
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.symptom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.symptom-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    border: none;
+}
+
+.rating-value {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.25rem 1rem;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 20px;
+    font-weight: 600;
+    min-width: 40px;
+}
+
+/* Sleep Grid */
+.sleep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.sleep-item label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.sleep-item input,
+.sleep-item select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.sleep-item input:focus,
+.sleep-item select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Checkbox Groups */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.checkbox-item span {
+    color: var(--text-dark);
+}
+
+/* Mood Selector */
+.mood-selector {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.mood-selector label {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.mood-emojis {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.mood-btn {
+    background: var(--bg-white);
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 0;
+}
+
+.mood-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+}
+
+.mood-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(216, 27, 96, 0.3);
+}
+
+/* Lifestyle Grid */
+.lifestyle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.lifestyle-item label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.lifestyle-item input,
+.lifestyle-item select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.lifestyle-item input:focus,
+.lifestyle-item select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Triggers Grid */
+.triggers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+/* Textarea Groups */
+.textarea-group {
+    margin-top: 1rem;
+}
+
+.textarea-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.textarea-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 100px;
+}
+
+.textarea-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid #eee;
+}
+
+/* Calendar Styles */
+.calendar-container {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.calendar-header h2 {
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.calendar-nav {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.calendar-nav:hover {
+    background: var(--primary-dark);
+    transform: scale(1.1);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.calendar-day-header {
+    text-align: center;
+    font-weight: 600;
+    padding: 0.5rem;
+    color: var(--text-light);
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.calendar-day:hover {
+    border-color: var(--primary-color);
+    background: var(--bg-light);
+}
+
+.calendar-day.today {
+    border-color: var(--primary-color);
+    border-width: 2px;
+    font-weight: bold;
+}
+
+.calendar-day.other-month {
+    color: #ccc;
+    background: #f9f9f9;
+}
+
+.calendar-day.good-day {
+    background-color: #c8e6c9;
+    border-color: #4CAF50;
+}
+
+.calendar-day.moderate-day {
+    background-color: #fff9c4;
+    border-color: #FFEB3B;
+}
+
+.calendar-day.difficult-day {
+    background-color: #ffcdd2;
+    border-color: #f44336;
+}
+
+.calendar-legend {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 1rem;
+    background: var(--bg-light);
+    border-radius: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid;
+}
+
+.legend-dot.no-entry {
+    background: white;
+    border-color: #ddd;
+}
+
+.legend-dot.good-day {
+    background: #c8e6c9;
+    border-color: #4CAF50;
+}
+
+.legend-dot.moderate-day {
+    background: #fff9c4;
+    border-color: #FFEB3B;
+}
+
+.legend-dot.difficult-day {
+    background: #ffcdd2;
+    border-color: #f44336;
+}
+
+/* Analytics Styles */
+.analytics-container {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.analytics-container h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.analytics-intro {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.analytics-period-selector {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.period-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--primary-color);
+    border-radius: 25px;
+    background: white;
+    color: var(--primary-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.period-btn:hover,
+.period-btn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.analytics-card {
+    background: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--primary-color);
+}
+
+.analytics-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* Sample Chart */
+.chart-placeholder {
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+}
+
+.sample-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.bar-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bar-container span {
+    flex: 0 0 100px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.bar {
+    flex: 1;
+    height: 40px;
+    background: linear-gradient(to top, var(--primary-color), var(--primary-light));
+    border-radius: 4px;
+    min-height: 20px;
+}
+
+/* Sleep Stats */
+.sleep-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+}
+
+.stat-value {
+    text-align: center;
+}
+
+.stat-value .value {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.stat-value .label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+/* Mood Trend */
+.mood-trend {
+    text-align: center;
+    padding: 1rem;
+}
+
+.trend-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+}
+
+.trend-arrow {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.trend-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.trend-detail {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* Triggers List */
+.triggers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.trigger-stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.trigger-name {
+    flex: 0 0 80px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.trigger-bar {
+    flex: 1;
+    height: 24px;
+    background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+    border-radius: 4px;
+}
+
+.trigger-percent {
+    flex: 0 0 50px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Insights Box */
+.insights-box {
+    background: var(--bg-gradient);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    margin-top: 2rem;
+}
+
+.insights-box h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.insight-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.insight-item strong {
+    color: var(--text-dark);
+}
+
+/* Export Styles */
+.export-container {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.export-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.export-option {
+    background: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    border: 2px solid #ddd;
+    transition: var(--transition);
+}
+
+.export-option:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.export-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.export-option h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.export-option p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Date Range */
+.export-date-range {
+    background: var(--bg-light);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+}
+
+.export-date-range h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.date-range-inputs {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.date-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.date-input-group input {
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.date-input-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Doctor Questions */
+.doctor-questions {
+    background: #e3f2fd;
+    border-left: 4px solid #2196F3;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.doctor-questions h3 {
+    color: #1976D2;
+    margin-bottom: 0.5rem;
+}
+
+.doctor-questions ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.doctor-questions li {
+    padding: 0.75rem 0 0.75rem 2rem;
+    position: relative;
+    color: #0D47A1;
+}
+
+.doctor-questions li:before {
+    content: "💬";
+    position: absolute;
+    left: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .journal-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-button {
+        border-radius: 25px;
+        border-bottom: 2px solid #ddd;
+        text-align: left;
+        padding: 1rem 1.5rem;
+    }
+    
+    .tab-button.active {
+        border-bottom: 2px solid var(--primary-color);
+    }
+    
+    .symptom-rating-grid,
+    .sleep-grid,
+    .lifestyle-grid,
+    .triggers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .export-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .calendar-day {
+        min-height: 40px;
+    }
+    
+    .calendar-legend {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .date-range-inputs {
+        flex-direction: column;
+    }
+}

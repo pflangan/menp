@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - Menopause Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="page-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html"><h1>🌸 Menopause Journey</h1></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="medical.html">Medical Info</a></li>
+                <li><a href="symptoms.html">Symptoms</a></li>
+                <li><a href="coping.html">Coping Strategies</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="community.html" class="active">Community</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="index.html#newsletter" class="cta-button">Join Us</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> > <span>Community</span>
+            </div>
+            <h1>Join Our Supportive Community</h1>
+            <p class="page-subtitle">Connect with women who understand, share your journey, and find the support you need</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+        <div class="container">
+            <!-- Community Stats -->
+            <section class="community-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h3>50,000+</h3>
+                    <p>Active Members</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <h3>1M+</h3>
+                    <p>Conversations</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <h3>200+</h3>
+                    <p>Expert Sessions</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📍</div>
+                    <h3>150+</h3>
+                    <p>Local Meetups</p>
+                </div>
+            </section>
+
+            <!-- Share Your Story -->
+            <section id="stories" class="story-contribution">
+                <div class="story-banner">
+                    <h2>📝 Share Your Story</h2>
+                    <p>Your experience can inspire and help other women going through similar challenges. Share anonymously or with your name - it's your choice.</p>
+                    <button class="btn btn-primary btn-large" onclick="document.getElementById('storyForm').scrollIntoView({behavior: 'smooth'})">Share Your Story</button>
+                </div>
+
+                <form id="storyForm" class="story-form">
+                    <div class="form-section">
+                        <h3>Your Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="storyAuthor">Your Name</label>
+                            <input type="text" id="storyAuthor" placeholder="Enter your name or leave blank for anonymous">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="storyAge">Your Age Range</label>
+                            <select id="storyAge" required>
+                                <option value="">Select your age range</option>
+                                <option value="30-39">30-39</option>
+                                <option value="40-49">40-49</option>
+                                <option value="50-59">50-59</option>
+                                <option value="60-69">60-69</option>
+                                <option value="70+">70+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="storyStage">Current Stage</label>
+                            <select id="storyStage" required>
+                                <option value="">Select your stage</option>
+                                <option value="perimenopause">Perimenopause</option>
+                                <option value="menopause">Menopause</option>
+                                <option value="postmenopause">Postmenopause</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="anonymousStory">
+                                <span>Share anonymously (your name won't be published)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Your Story</h3>
+                        
+                        <div class="form-group">
+                            <label for="storyTitle">Story Title</label>
+                            <input type="text" id="storyTitle" placeholder="Give your story a title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="storyContent">Your Experience</label>
+                            <textarea id="storyContent" rows="8" placeholder="Share your menopause journey - the challenges, the triumphs, what you've learned, and what has helped you..." required></textarea>
+                            <p class="help-text">Share as much or as little as you're comfortable with. Consider including: when symptoms started, your biggest challenges, what treatments have worked, and advice for others.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="storyTags">Tags (optional)</label>
+                            <input type="text" id="storyTags" placeholder="e.g., hot flashes, HRT, anxiety, exercise, diet">
+                            <p class="help-text">Separate tags with commas</p>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Photo (Optional)</h3>
+                        <div class="form-group">
+                            <label for="storyPhoto">Upload a Photo</label>
+                            <input type="file" id="storyPhoto" accept="image/*">
+                            <p class="help-text">A photo can help others connect with your story. This is optional and you can share anonymously with or without a photo.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Permissions</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="allowComments" checked>
+                                <span>Allow comments on my story</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="allowContact" checked>
+                                <span>Allow community members to contact me for support</span>
+                            </label>
+                            <label class="checkbox-item" required>
+                                <input type="checkbox" id="agreeTerms">
+                                <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">Submit Your Story</button>
+                        <button type="button" class="btn btn-secondary" onclick="document.getElementById('storyForm').reset()">Clear Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Featured Stories -->
+            <section class="featured-stories">
+                <h2>Featured Stories</h2>
+                <p class="section-intro">Read inspiring stories from women who've been where you are</p>
+                
+                <div class="stories-grid">
+                    <div class="story-card featured">
+                        <div class="story-badge">Featured</div>
+                        <div class="story-author">
+                            <div class="author-avatar">M</div>
+                            <div class="author-info">
+                                <strong>Sarah M.</strong>
+                                <span>52 years old • Postmenopause</span>
+                            </div>
+                        </div>
+                        <h3>Finding Peace After the Storm</h3>
+                        <p class="story-excerpt">"I thought menopause was the end of my life as I knew it. The hot flashes were unbearable, my mood swings were destroying my relationships, and I felt like I was losing myself. But through this community and finding the right combination of HRT and lifestyle changes, I've not only survived but thrived..."</p>
+                        <div class="story-tags">
+                            <span>HRT</span>
+                            <span>Hot Flashes</span>
+                            <span>Recovery</span>
+                        </div>
+                        <div class="story-stats">
+                            <span>💬 47 comments</span>
+                            <span>❤️ 234 likes</span>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-author">
+                            <div class="author-avatar">L</div>
+                            <div class="author-info">
+                                <strong>Lisa T.</strong>
+                                <span>48 years old • Perimenopause</span>
+                            </div>
+                        </div>
+                        <h3>Natural Approaches That Worked for Me</h3>
+                        <p class="story-excerpt">"I was hesitant to try HRT, so I explored every natural option available. After 18 months of trial and error, I found a combination that works for me. Here's what I learned about diet, supplements, and lifestyle changes..."</p>
+                        <div class="story-tags">
+                            <span>Natural</span>
+                            <span>Diet</span>
+                            <span>Supplements</span>
+                        </div>
+                        <div class="story-stats">
+                            <span>💬 32 comments</span>
+                            <span>❤️ 189 likes</span>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-author">
+                            <div class="author-avatar">J</div>
+                            <div class="author-info">
+                                <strong>Anonymous</strong>
+                                <span>55 years old • Menopause</span>
+                            </div>
+                        </div>
+                        <h3>Managing Menopause While Working Full-Time</h3>
+                        <p class="story-excerpt">"The biggest challenge wasn't just the symptoms, but managing them while maintaining my career. I had hot flashes during presentations, brain fog during important meetings, and anxiety that made me doubt myself. Here's how I adapted..."</p>
+                        <div class="story-tags">
+                            <span>Career</span>
+                            <span>Hot Flashes</span>
+                            <span>Stress</span>
+                        </div>
+                        <div class="story-stats">
+                            <span>💬 28 comments</span>
+                            <span>❤️ 156 likes</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="view-more">
+                    <a href="#" class="btn btn-secondary">View All Stories</a>
+                </div>
+            </section>
+
+            <!-- Discussion Forums -->
+            <section id="forums" class="discussion-forums">
+                <h2>Discussion Forums</h2>
+                <p class="section-intro">Connect with others in topic-specific discussions</p>
+                
+                <div class="forums-grid">
+                    <div class="forum-card">
+                        <div class="forum-icon">🔥</div>
+                        <h3>Hot Flashes & Night Sweats</h3>
+                        <p>Share tips, treatments, and support for managing hot flashes and night sweats</p>
+                        <div class="forum-stats">
+                            <span>💬 2,345 discussions</span>
+                            <span>👥 8,452 members</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Join Discussion</a>
+                    </div>
+
+                    <div class="forum-card">
+                        <div class="forum-icon">😊</div>
+                        <h3>Mood & Emotional Support</h3>
+                        <p>A safe space to discuss anxiety, depression, mood swings, and emotional challenges</p>
+                        <div class="forum-stats">
+                            <span>💬 1,892 discussions</span>
+                            <span>👥 6,234 members</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Join Discussion</a>
+                    </div>
+
+                    <div class="forum-card">
+                        <div class="forum-icon">💊</div>
+                        <h3>Treatment & Medication</h3>
+                        <p>Discuss HRT, natural remedies, supplements, and medical treatments</p>
+                        <div class="forum-stats">
+                            <span>💬 2,156 discussions</span>
+                            <span>👥 7,891 members</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Join Discussion</a>
+                    </div>
+
+                    <div class="forum-card">
+                        <div class="forum-icon">🏃</div>
+                        <h3>Lifestyle & Wellness</h3>
+                        <p>Share exercise tips, diet advice, and healthy lifestyle choices</p>
+                        <div class="forum-stats">
+                            <span>💬 1,567 discussions</span>
+                            <span>👥 5,432 members</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Join Discussion</a>
+                    </div>
+
+                    <div class="forum-card">
+                        <div class="forum-icon">🤝</div>
+                        <h3>Relationships & Intimacy</h3>
+                        <p>Discuss maintaining relationships and managing intimacy during menopause</p>
+                        <div class="forum-stats">
+                            <span>💬 987 discussions</span>
+                            <span>👥 3,567 members</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Join Discussion</a>
+                    </div>
+
+                    <div class="forum-card">
+                        <div class="forum-icon">💼</div>
+                        <h3>Career & Work</h3>
+                        <p>Navigate menopause while managing your career and professional life</p>
+                        <div class="forum-stats">
+                            <span>💬 756 discussions</span>
+                            <span>👥 2,891 members</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">Join Discussion</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expert Q&A -->
+            <section id="expert-qa" class="expert-qa">
+                <h2>Expert Q&A Sessions</h2>
+                <p class="section-intro">Weekly live sessions with menopause specialists and healthcare providers</p>
+                
+                <div class="qa-schedule">
+                    <div class="qa-card upcoming">
+                        <div class="qa-date">
+                            <span class="day">05</span>
+                            <span class="month">JAN</span>
+                        </div>
+                        <div class="qa-content">
+                            <div class="qa-badge">Upcoming</div>
+                            <h3>Managing Hot Flashes Naturally</h3>
+                            <p><strong>Dr. Sarah Mitchell, MD</strong> - Menopause Specialist</p>
+                            <p>Learn evidence-based natural approaches to reducing hot flash frequency and severity. Q&A follows the presentation.</p>
+                            <div class="qa-time">
+                                <span>📅 January 5, 2025</span>
+                                <span>⏰ 7:00 PM EST</span>
+                            </div>
+                            <button class="btn btn-primary">Register Now</button>
+                        </div>
+                    </div>
+
+                    <div class="qa-card">
+                        <div class="qa-date">
+                            <span class="day">12</span>
+                            <span class="month">JAN</span>
+                        </div>
+                        <div class="qa-content">
+                            <h3>Understanding Hormone Replacement Therapy</h3>
+                            <p><strong>Dr. James Rodriguez, MD</strong> - Gynecologist</p>
+                            <p>Everything you need to know about HRT: benefits, risks, who it's for, and how to decide if it's right for you.</p>
+                            <div class="qa-time">
+                                <span>📅 January 12, 2025</span>
+                                <span>⏰ 7:00 PM EST</span>
+                            </div>
+                            <button class="btn btn-secondary">View Recording</button>
+                        </div>
+                    </div>
+
+                    <div class="qa-card">
+                        <div class="qa-date">
+                            <span class="day">19</span>
+                            <span class="month">JAN</span>
+                        </div>
+                        <div class="qa-content">
+                            <h3>Stress Management & Mindfulness</h3>
+                            <p><strong>Dr. Emily Chen, PhD</strong> - Clinical Psychologist</p>
+                            <p>Practical techniques for managing stress and anxiety during menopause, including mindfulness practices that work.</p>
+                            <div class="qa-time">
+                                <span>📅 January 19, 2025</span>
+                                <span>⏰ 7:00 PM EST</span>
+                            </div>
+                            <button class="btn btn-secondary">Register Now</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="community-cta">
+                <h2>Ready to Join Our Community?</h2>
+                <p>Get weekly tips, connect with supportive women, and never feel alone on your journey.</p>
+                <a href="index.html#newsletter" class="btn btn-primary btn-large">Sign Up for Free</a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🌸 Menopause Journey</h3>
+                    <p>Supporting women through every stage of menopause with expert information, community connection, and practical solutions.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="community.html#stories">Share Your Story</a></li>
+                        <li><a href="community.html#forums">Discussion Forums</a></li>
+                        <li><a href="community.html#expert-qa">Expert Q&A</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="journal.html">Symptom Tracker</a></li>
+                        <li><a href="medical.html">Medical Information</a></li>
+                        <li><a href="symptoms.html">Symptom Guide</a></li>
+                        <li><a href="products.html">Helpful Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="index.html#newsletter">Newsletter</a></li>
+                        <li><a href="#">Facebook Group</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Menopause Journey. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                <p class="medical-disclaimer">This website is for informational purposes only and does not constitute medical advice. Always consult with a qualified healthcare provider.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Story Form Handler
+        document.getElementById('storyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In production, this would submit to a backend
+            const storyData = {
+                author: document.getElementById('storyAuthor').value || 'Anonymous',
+                age: document.getElementById('storyAge').value,
+                stage: document.getElementById('storyStage').value,
+                anonymous: document.getElementById('anonymousStory').checked,
+                title: document.getElementById('storyTitle').value,
+                content: document.getElementById('storyContent').value,
+                tags: document.getElementById('storyTags').value,
+                allowComments: document.getElementById('allowComments').checked,
+                allowContact: document.getElementById('allowContact').checked,
+                date: new Date().toISOString()
+            };
+            
+            // Show success message
+            alert('Thank you for sharing your story! It will be reviewed and published within 24-48 hours.');
+            
+            // Reset form
+            this.reset();
+            
+            // In production, send to backend
+            console.log('Story submitted:', storyData);
+        });
+    </script>
+</body>
+</html>
